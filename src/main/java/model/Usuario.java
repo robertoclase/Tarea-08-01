@@ -4,6 +4,9 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Usuario {
 
     @Id
@@ -14,12 +17,6 @@ public class Usuario {
     private int pin;
     private double saldo;
 
-    @ManyToOne(optional = false)
-    private Usuario usuario;
-
-    @ManyToOne(optional = false)
-    private Bicicleta bicicleta;
-
     @ManyToOne
-    private Estacion estacion;
+    private List<Usuario> usuarios = new ArrayList<>();
 }
