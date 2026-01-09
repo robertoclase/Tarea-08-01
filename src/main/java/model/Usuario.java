@@ -1,9 +1,6 @@
 package model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.proxy.HibernateProxy;
 
@@ -16,19 +13,21 @@ import java.util.Objects;
 @Setter
 @ToString
 @NoArgsConstructor
-@RequiredArgsConstructor
+@AllArgsConstructor
 public class Usuario {
 
     @Id
-    @GeneratedValue
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String nombre;
     private int numTarjeta;
     private int pin;
     private double saldo;
 
-    @ManyToOne
-    private List<Usuario> usuarios = new ArrayList<>();
+    @OneToMany(mappedBy = "usuario")
+    @ToString.Exclude
+    private List<Uso> usos = new ArrayList<>();
 
     @Override
     public final boolean equals(Object o) {

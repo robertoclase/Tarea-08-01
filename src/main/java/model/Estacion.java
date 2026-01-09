@@ -1,9 +1,6 @@
 package model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.proxy.HibernateProxy;
 
@@ -16,21 +13,26 @@ import java.util.Objects;
 @Setter
 @ToString
 @NoArgsConstructor
-@RequiredArgsConstructor
+@AllArgsConstructor
 public class Estacion {
 
     @Id
-    @GeneratedValue
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     private int numero;
     private String nombre;
-    private double coordenadas;
+    private double latitud;
+    private double longitud;
     private int capacidad;
 
     @OneToMany(mappedBy = "estacionActual")
     @ToString.Exclude
-    private List<Bicicleta> biciletas = new ArrayList<>();
+    private List<Bicicleta> bicicletas = new ArrayList<>();
+
+    @OneToMany(mappedBy = "estacionInicio")
+    @ToString.Exclude
+    private List<Uso> usosIniciados = new ArrayList<>();
 
     @OneToMany(mappedBy = "estacionFin")
     @ToString.Exclude
@@ -51,6 +53,4 @@ public class Estacion {
     public final int hashCode() {
         return this instanceof HibernateProxy ? ((HibernateProxy) this).getHibernateLazyInitializer().getPersistentClass().hashCode() : getClass().hashCode();
     }
-
-
 }

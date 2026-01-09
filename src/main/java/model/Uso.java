@@ -12,12 +12,13 @@ import java.util.Objects;
 @Setter
 @ToString
 @NoArgsConstructor
-@RequiredArgsConstructor
+@AllArgsConstructor
 public class Uso {
 
     @Id
-    @GeneratedValue
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private LocalDateTime fechaInicio;
     private LocalDateTime fechaFin;
     private double coste;
@@ -28,9 +29,11 @@ public class Uso {
     @ManyToOne(optional = false)
     private Bicicleta bicicleta;
 
-    @ManyToOne()
-    private Estacion estacion;
+    @ManyToOne
+    private Estacion estacionInicio;
 
+    @ManyToOne
+    private Estacion estacionFin;
 
     @Override
     public final boolean equals(Object o) {
@@ -47,7 +50,4 @@ public class Uso {
     public final int hashCode() {
         return this instanceof HibernateProxy ? ((HibernateProxy) this).getHibernateLazyInitializer().getPersistentClass().hashCode() : getClass().hashCode();
     }
-
-
-
 }
